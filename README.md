@@ -1,10 +1,9 @@
-# Daymark Tasks
+# MarkIt Task Management System
 
-Daymark is a small cloud-hosted task manager for people who want a calm, private
-place to keep track of their next steps. Each account has its own task list and
-can add, complete, and delete tasks.
+MarkIt is a small cloud-hosted task manager for people who want a simplified place to keep track of any tasks they may have.
+Each account has its own task list which allows them to: Add, Complete or Delete their tasks.
 
-## Purpose and target users
+## Purpose and Target Users?
 
 The prototype is intended for an individual or a small team member who needs a
 simple daily task list rather than a full project-planning suite. It keeps the
@@ -14,34 +13,26 @@ are private to the account that created them.
 ## Requirements
 
 ### Functional
-
-- Register an account with an email address and a password of at least 12
-  characters.
-- Sign in and sign out.
-- Add task titles up to 120 characters, mark tasks complete/incomplete, and
-  delete tasks.
+- Simply sign up an account with an email address and a password of at least 12 characters.
+- You can choose to Sign in and sign out.
+- You can add tasks up to 120 characters, mark tasks complete and delete tasks.
 - Display only the signed-in user's tasks.
 
-### Security and quality
-
-- Hash passwords with Werkzeug's password-hashing implementation; never store
-  plaintext passwords.
+### Security and Quality
+- Hash passwords with Werkzeug's password-hashing implementation; never store plaintext passwords.
 - Require a session-bound CSRF token for every state-changing form.
 - Use parameterized SQL and ownership-scoped task updates/deletions.
 - Escape rendered task text using Jinja's autoescaping.
 - Protect cookies with `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
 - Set a restrictive Content Security Policy and common browser security headers.
-- Store the production signing secret in the hosting platform's environment,
-  not in source control.
+- Store the production signing secret in the hosting platform's environment, not in source control.
 - Run behind a production WSGI server and persist the database on cloud storage.
 
-## Development and hosting choices
+## Development and Hosting choices
 
 - **Language/framework:** Python 3.11+ and Flask 3.
-- **Local database:** SQLite, chosen for a compact prototype with no separate
-  database service to operate.
-- **Cloud host:** Render Web Service, with a persistent disk mounted at
-  `/var/data`. The included [`render.yaml`](./render.yaml) configures the app,
+- **Local database:** SQLite, chosen for a compact prototype with no separate database service to operate.
+- **Cloud host:** Render Web Service, with a persistent disk mounted at `/var/data`. The included [`render.yaml`](./render.yaml) configures the app,
   generated secret, and persistent database path. The starter instance and
   persistent disk are suitable for a demonstration, single-instance prototype;
   a multi-instance production service should move data to managed PostgreSQL.
