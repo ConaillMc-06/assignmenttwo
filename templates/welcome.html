@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Daymark Tasks — Make room for what matters{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">A calmer way to get things done</p>
+  <h1>Make room for<br>what matters.</h1>
+  <p class="intro">Keep your next steps in one private, focused place. Add a task, mark it complete, and move on.</p>
+  <div class="actions">
+    <a class="button primary" href="{{ url_for('register') }}">Create your account</a>
+    <a class="button secondary" href="{{ url_for('login') }}">Sign in</a>
+  </div>
+</section>
+{% endblock %}

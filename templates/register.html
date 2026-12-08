@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Create account — Daymark{% endblock %}
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Get started</p>
+  <h1>Create your account</h1>
+  <p class="muted">Your task list is private to your account.</p>
+  <form method="post" action="{{ url_for('create_account') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+    <p class="hint">Use at least 12 characters.</p>
+    <button class="button primary full" type="submit">Create account</button>
+  </form>
+  <p class="form-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}
