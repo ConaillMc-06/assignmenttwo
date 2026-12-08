@@ -1,16 +1,14 @@
 # MarkIt Task Management System
-
-MarkIt is a small cloud-hosted task manager for people who want a simplified place to keep track of any tasks they may have.
-Each account has its own task list which allows them to: Add, Complete or Delete their tasks.
+MarkIt is a small cloud-hosted task manager for people who want a simplified place to keep track of any tasks they may have. Each account has its own task list which allows them to: Add, Complete or Delete their tasks.
 
 ## Purpose and Target Users?
-
 The prototype is intended for an individual or a small team member who needs a
 simple daily task list rather than a full project-planning suite. It keeps the
 core workflow short: sign in, capture a task, and mark it complete. Task lists
 are private to the account that created them.
 
 ## Requirements
+
 
 ### Functional
 - Simply sign up an account with an email address and a password of at least 12 characters.
@@ -29,38 +27,30 @@ are private to the account that created them.
 - Run behind a production WSGI server and persist the database on cloud storage.
 
 ## Development and Hosting choices
-
-- **Language/framework:** Python 3.11+ and Flask 3.
-- **Local database:** SQLite, chosen for a compact prototype with no separate database service to operate.
-- **Cloud host:** Render Web Service, with a persistent disk mounted at `/var/data`. The included [`render.yaml`](./render.yaml) configures the app,
+- Language/framework: Python 3.11+ and Flask 3.
+- Local database: SQLite, chosen for a compact prototype with no separate database service to operate.
+- Cloud host: Render Web Service, with a persistent disk mounted at `/var/data`. The included [`render.yaml`](./render.yaml) configures the app,
   generated secret, and persistent database path. The starter instance and
   persistent disk are suitable for a demonstration, single-instance prototype;
   a multi-instance production service should move data to managed PostgreSQL.
-- **Server:** Gunicorn.
+- Server: Gunicorn.
 
 ## Run locally
-
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 flask --app app run --debug
 ```
-
-Open <http://127.0.0.1:5000>. Local development creates the SQLite database
-under Flask's `instance/` directory. Do not expose Flask's debug server to the
-public internet.
+Open <http://127.0.0.1:5000>. 
 
 ## Test
-
 ```bash
 pytest
 ```
 
-## Secure programming demonstration
-
+## Secure Programming Demonstration
 The prototype demonstrates defense-in-depth in practical places in the code:
-
 1. Passwords are stored as slow password hashes, and the signup endpoint enforces
    a minimum length and a maximum input size.
 2. All POST routes check a random session CSRF token using a constant-time
@@ -73,8 +63,3 @@ The prototype demonstrates defense-in-depth in practical places in the code:
    deployment.
 6. SQLite foreign keys and database checks enforce ownership references and
    valid task state at the storage layer.
-
-This is an educational prototype, not a fully audited service. Before handling
-real or sensitive data, add operational monitoring, backup/restore procedures,
-login rate limiting, account recovery, and a managed database with appropriate
-access controls.
